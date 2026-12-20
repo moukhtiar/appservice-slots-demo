@@ -17,35 +17,40 @@ string Page(string title, string body) => $$"""
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{title}} - AZ-400 Demo</title>
+<title>{{title}} - CloudSec</title>
 <style>
   body { margin:0; font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; color:#333; font-size:14px; }
-  nav { background:#222; padding:0 15px; display:flex; align-items:center; height:50px; }
-  nav .brand { color:#9d9d9d; font-size:18px; margin-right:30px; text-decoration:none; }
-  nav a { color:#9d9d9d; text-decoration:none; margin-right:25px; font-size:13px; }
+  nav { background:#0b1f33; padding:0 15px; display:flex; align-items:center; height:50px; }
+  nav .brand { color:#fff; font-size:20px; font-weight:600; margin-right:30px; text-decoration:none; letter-spacing:.5px; }
+  nav .brand span { color:#4aa3ff; }
+  nav a { color:#b8c7d9; text-decoration:none; margin-right:25px; font-size:13px; }
   nav a:hover { color:#fff; }
   .wrap { max-width:1000px; margin:0 auto; padding:0 15px; }
-  .jumbo { background:#eee; padding:48px 60px; margin:0 0 30px; }
-  .jumbo h1 { font-size:56px; font-weight:300; margin:0 0 10px; line-height:1.1; }
+  .jumbo { background:#eef3f8; padding:48px 60px; margin:0 0 30px; border-left:6px solid #4aa3ff; }
+  .jumbo h1 { font-size:52px; font-weight:300; margin:0 0 10px; line-height:1.1; }
   .jumbo p { font-size:21px; font-weight:300; margin:0 0 20px; }
-  .btn { display:inline-block; background:#428bca; color:#fff; padding:12px 20px; border-radius:6px;
+  .btn { display:inline-block; background:#1f6fd1; color:#fff; padding:12px 20px; border-radius:6px;
          text-decoration:none; font-size:18px; }
   .btn-sm { display:inline-block; border:1px solid #ccc; color:#333; padding:5px 12px; border-radius:3px;
             text-decoration:none; font-size:13px; }
   .cols { display:flex; gap:30px; flex-wrap:wrap; }
   .cols div { flex:1; min-width:240px; }
-  .cols h2 { font-size:30px; font-weight:400; margin:0 0 10px; }
-  footer { border-top:1px solid #eee; margin-top:30px; padding:20px 0; font-size:13px; }
+  .cols h2 { font-size:28px; font-weight:400; margin:0 0 10px; }
+  .people { display:flex; gap:20px; flex-wrap:wrap; margin-top:10px; }
+  .person { border:1px solid #dde5ee; border-radius:6px; padding:16px 22px; min-width:200px; background:#fafcfe; }
+  .person b { display:block; font-size:16px; }
+  footer { border-top:1px solid #eee; margin-top:30px; padding:20px 0; font-size:13px; color:#555; }
 </style>
 </head>
 <body>
 <nav>
-  <a class="brand" href="/">Application name</a>
+  <a class="brand" href="/">Cloud<span>Sec</span></a>
   <a href="/">Home</a><a href="/about">About</a><a href="/contact">Contact</a>
 </nav>
 <div class="wrap">
 {{body}}
-<footer>&copy; 2026 - My ASP.NET Application &nbsp;|&nbsp; Host: {{host}} &nbsp;|&nbsp; Version: {{version}}</footer>
+<footer>&copy; 2026 CloudSec &nbsp;|&nbsp; Contributors: Muktar Mohamed &amp; Abas Nur
+  &nbsp;|&nbsp; Host: {{host}} &nbsp;|&nbsp; Version: {{version}}</footer>
 </div>
 </body>
 </html>
@@ -53,28 +58,38 @@ string Page(string title, string body) => $$"""
 
 app.MapGet("/", () => Results.Content(Page("Home", """
 <div class="jumbo">
-  <h1>I deployed an app from GitHub to an Azure Web App</h1>
-  <p>Built and released by a GitHub Actions pipeline</p>
+  <h1>Welcome to CloudSec</h1>
+  <p>Secure cloud delivery on Azure, deployed by GitHub Actions</p>
   <a class="btn" href="/about">Learn more &raquo;</a>
 </div>
 <div class="cols">
-  <div><h2>GitHub</h2><p>Every push to a branch builds the app and deploys it to its own slot.</p>
+  <div><h2>Pipeline</h2><p>Every push to a branch builds the app and deploys it to its own slot.</p>
        <a class="btn-sm" href="/about">Learn more &raquo;</a></div>
   <div><h2>Slots</h2><p>dev, qa and production run the same app, and a swap promotes a tested build.</p>
        <a class="btn-sm" href="/about">Learn more &raquo;</a></div>
   <div><h2>Azure</h2><p>Hosted on App Service, with sign-in to Azure handled by a managed identity.</p>
        <a class="btn-sm" href="/about">Learn more &raquo;</a></div>
 </div>
-""" ), "text/html"));
+<h2 style="font-weight:400;margin-top:35px">Contributors</h2>
+<div class="people">
+  <div class="person"><b>Muktar Mohamed</b>CloudSec</div>
+  <div class="person"><b>Abas Nur</b>CloudSec</div>
+</div>
+"""), "text/html"));
 
 app.MapGet("/about", () => Results.Content(Page("About", """
-<h2>About</h2>
-<p>This demo shows a GitHub Actions pipeline deploying one app to three App Service slots.</p>
+<h2>About CloudSec</h2>
+<p>CloudSec is a demo project showing a GitHub Actions pipeline that deploys one app to three Azure App Service slots.</p>
+<h3>Contributions</h3>
+<div class="people">
+  <div class="person"><b>Muktar Mohamed</b>Contributor</div>
+  <div class="person"><b>Abas Nur</b>Contributor</div>
+</div>
 """), "text/html"));
 
 app.MapGet("/contact", () => Results.Content(Page("Contact", """
 <h2>Contact</h2>
-<p>Add your name and links here.</p>
+<p>Reach the CloudSec team: Muktar Mohamed and Abas Nur.</p>
 """), "text/html"));
 
 app.MapGet("/health", () => Results.Ok(new { status = "healthy", host, version }));
