@@ -13,120 +13,145 @@ var version = parts.Length > 1
 
 const string MuktarUrl = "https://www.linkedin.com/in/muktar-mo/";
 const string AbasUrl = "https://www.linkedin.com/in/abasnur/";
-var muktar = $"<a href=\"{MuktarUrl}\" target=\"_blank\" rel=\"noopener\">Muktar Mohamed</a>";
-var abas = $"<a href=\"{AbasUrl}\" target=\"_blank\" rel=\"noopener\">Abas Nur</a>";
 
-string Page(string title, string body) => $$"""
+string Link(string name, string url) =>
+    $"<a href=\"{url}\" target=\"_blank\" rel=\"noopener\">{name}</a>";
+var muktar = Link("Muktar Mohamed", MuktarUrl);
+var abas = Link("Abas Nur", AbasUrl);
+
+string Page(string title, string active, string body) => $$"""
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{title}} - CloudSec</title>
+<title>{{title}} | CloudSec</title>
 <style>
-  :root { --bg:#070d17; --panel:#0f1b2d; --line:#1d2f4a; --text:#e6edf6; --muted:#9db0c7;
-          --blue:#3b9eff; --cyan:#22d3ee; --violet:#8b5cf6; }
+  :root { --fb:#1877f2; --bg:#f0f2f5; --card:#fff; --text:#050505; --muted:#65676b; --line:#ced0d4; --hover:#e4e6eb; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--text);
-         font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif; line-height:1.6; }
-  a { color:var(--cyan); text-decoration:none; }
+         font-family:Segoe UI,Helvetica,Arial,sans-serif; font-size:15px; }
+  a { color:var(--fb); text-decoration:none; }
   a:hover { text-decoration:underline; }
-  nav { position:sticky; top:0; z-index:10; background:rgba(7,13,23,.85); backdrop-filter:blur(8px);
-        border-bottom:1px solid var(--line); display:flex; align-items:center; gap:28px; padding:0 28px; height:62px; }
-  .brand { font-size:22px; font-weight:700; color:#fff; letter-spacing:.4px; }
-  .brand span { background:linear-gradient(90deg,var(--blue),var(--cyan)); -webkit-background-clip:text;
-                background-clip:text; color:transparent; }
-  .brand:hover { text-decoration:none; }
-  nav .links a { color:var(--muted); margin-right:22px; font-size:15px; padding:6px 0;
-                 border-bottom:2px solid transparent; transition:.2s; }
-  nav .links a:hover { color:#fff; border-color:var(--blue); text-decoration:none; }
-  .wrap { max-width:1060px; margin:0 auto; padding:0 24px; }
-  .hero { margin:36px 0 34px; padding:64px 48px; border-radius:18px; border:1px solid var(--line);
-          background:radial-gradient(900px 300px at 85% -10%,rgba(59,158,255,.35),transparent 60%),
-                     radial-gradient(700px 300px at 0% 110%,rgba(139,92,246,.30),transparent 60%),var(--panel);
-          animation:rise .7s ease both; }
-  .hero .tag { display:inline-block; font-size:13px; letter-spacing:1.5px; text-transform:uppercase;
-               color:var(--cyan); border:1px solid rgba(34,211,238,.4); border-radius:999px; padding:4px 14px; margin-bottom:18px; }
-  .hero h1 { font-size:clamp(34px,5.4vw,60px); line-height:1.08; margin:0 0 14px; font-weight:700; }
-  .hero h1 em { font-style:normal; background:linear-gradient(90deg,var(--blue),var(--cyan));
-                -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .hero p { font-size:19px; color:var(--muted); max-width:640px; margin:0 0 26px; }
-  .btn { display:inline-block; background:linear-gradient(90deg,var(--blue),var(--violet)); color:#fff;
-         padding:12px 24px; border-radius:10px; font-weight:600; transition:transform .2s, box-shadow .2s; }
-  .btn:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(59,158,255,.35); text-decoration:none; }
-  h2 { font-size:26px; margin:40px 0 16px; font-weight:600; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; }
-  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:24px;
-          transition:transform .25s, border-color .25s, box-shadow .25s; animation:rise .7s ease both; }
-  .card:hover { transform:translateY(-5px); border-color:var(--blue); box-shadow:0 12px 30px rgba(0,0,0,.4); }
-  .card .icon { font-size:28px; margin-bottom:10px; }
-  .card h3 { margin:0 0 8px; font-size:20px; }
-  .card p { margin:0; color:var(--muted); }
-  .person { display:flex; align-items:center; gap:16px; }
-  .avatar { width:54px; height:54px; border-radius:50%; flex:none; display:grid; place-items:center;
-            font-weight:700; font-size:19px; color:#fff; background:linear-gradient(135deg,var(--blue),var(--violet)); }
-  .person b { display:block; font-size:18px; }
-  .person small { color:var(--muted); }
-  footer { margin-top:60px; padding:26px 0 40px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; }
-  footer .meta { margin-top:6px; font-size:13px; opacity:.8; word-break:break-all; }
-  @keyframes rise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+  .top { position:sticky; top:0; z-index:10; background:var(--card); height:56px; display:flex; align-items:center;
+         justify-content:space-between; padding:0 16px; box-shadow:0 2px 4px rgba(0,0,0,.12); }
+  .logo { font-size:30px; font-weight:800; color:var(--fb); letter-spacing:-1px; }
+  .logo:hover { text-decoration:none; }
+  .search { background:var(--bg); border-radius:999px; padding:9px 16px; width:240px; color:var(--muted); font-size:14px; margin-left:10px; }
+  .tabs { display:flex; gap:6px; }
+  .tabs a { color:var(--muted); font-weight:600; padding:16px 34px; border-bottom:3px solid transparent; border-radius:6px 6px 0 0; }
+  .tabs a:hover { background:var(--hover); text-decoration:none; }
+  .tabs a.on { color:var(--fb); border-bottom-color:var(--fb); }
+  .me { display:flex; align-items:center; gap:8px; font-weight:600; }
+  .dot { width:40px; height:40px; border-radius:50%; background:var(--hover); display:grid; place-items:center; font-size:18px; }
+  .layout { display:grid; grid-template-columns:280px minmax(0,680px) 300px; gap:20px; justify-content:center; padding:20px 16px; }
+  .side a { display:flex; align-items:center; gap:12px; padding:10px; border-radius:8px; color:var(--text); font-weight:600; }
+  .side a:hover { background:var(--hover); text-decoration:none; }
+  .side a.on { background:#e7f3ff; color:var(--fb); }
+  .ico { width:34px; height:34px; border-radius:50%; background:var(--fb); color:#fff; display:grid; place-items:center; font-size:16px; }
+  .card { background:var(--card); border-radius:8px; box-shadow:0 1px 2px rgba(0,0,0,.2); padding:16px; margin-bottom:16px; }
+  .card h2 { margin:0 0 10px; font-size:20px; }
+  .card h3 { margin:0 0 10px; font-size:17px; color:var(--muted); font-weight:600; }
+  .cover { height:150px; border-radius:8px 8px 0 0; margin:-16px -16px 14px;
+           background:linear-gradient(135deg,#1877f2,#42b72a); }
+  .story { display:flex; gap:10px; }
+  .composer { display:flex; gap:10px; align-items:center; }
+  .composer .fake { flex:1; background:var(--bg); border-radius:999px; padding:11px 16px; color:var(--muted); }
+  .avatar { width:40px; height:40px; border-radius:50%; flex:none; display:grid; place-items:center; color:#fff; font-weight:700;
+            background:linear-gradient(135deg,#1877f2,#8b5cf6); }
+  .avatar.green { background:linear-gradient(135deg,#42b72a,#1877f2); }
+  .head { display:flex; gap:10px; align-items:center; margin-bottom:10px; }
+  .head b { display:block; }
+  .head small { color:var(--muted); }
+  .badge { display:inline-block; background:#e7f3ff; color:var(--fb); border-radius:6px; padding:2px 8px; font-size:13px; font-weight:600; }
+  .counts { display:flex; justify-content:space-between; color:var(--muted); font-size:14px; padding:10px 0 8px; border-bottom:1px solid var(--line); }
+  .actions { display:flex; padding-top:4px; }
+  .actions span { flex:1; text-align:center; color:var(--muted); font-weight:600; padding:8px; border-radius:6px; }
+  .actions span:hover { background:var(--hover); }
+  .row { display:flex; align-items:center; gap:10px; padding:8px 0; }
+  .meta { color:var(--muted); font-size:13px; word-break:break-all; }
+  footer { max-width:1300px; margin:0 auto; padding:0 16px 30px; color:var(--muted); font-size:13px; text-align:center; }
+  @media (max-width:1000px) { .layout { grid-template-columns:minmax(0,1fr); } .side, .rail { display:none; }
+    .tabs a { padding:16px 14px; } .search { display:none; } }
 </style>
 </head>
 <body>
-<nav>
-  <a class="brand" href="/">Cloud<span>Sec</span></a>
-  <div class="links"><a href="/">Home</a><a href="/about">About</a><a href="/contact">Contact</a></div>
-</nav>
-<div class="wrap">
-{{body}}
-<footer>
-  &copy; 2026 CloudSec &nbsp;&middot;&nbsp; Contributors: {{muktar}} &amp; {{abas}}
-  <div class="meta">Host: {{host}} &nbsp;&middot;&nbsp; Version: {{version}}</div>
-</footer>
+<div class="top">
+  <div style="display:flex;align-items:center"><a class="logo" href="/">cloudsec</a><div class="search">Search CloudSec</div></div>
+  <div class="tabs">
+    <a href="/" class="{{(active == "home" ? "on" : "")}}">Home</a>
+    <a href="/about" class="{{(active == "about" ? "on" : "")}}">About</a>
+    <a href="/contact" class="{{(active == "contact" ? "on" : "")}}">Contact</a>
+  </div>
+  <div class="me"><div class="dot">&#128276;</div><div class="avatar">CS</div></div>
 </div>
+<div class="layout">
+  <div class="side">
+    <a href="/" class="{{(active == "home" ? "on" : "")}}"><span class="ico">&#127968;</span>News Feed</a>
+    <a href="/about" class="{{(active == "about" ? "on" : "")}}"><span class="ico">&#9432;</span>About CloudSec</a>
+    <a href="/contact" class="{{(active == "contact" ? "on" : "")}}"><span class="ico">&#128172;</span>Contact</a>
+    <a href="/health"><span class="ico">&#10084;</span>Health check</a>
+  </div>
+  <main>
+{{body}}
+  </main>
+  <div class="rail">
+    <div class="card">
+      <h3>Contributors</h3>
+      <div class="row"><div class="avatar">MM</div><b>{{muktar}}</b></div>
+      <div class="row"><div class="avatar green">AN</div><b>{{abas}}</b></div>
+    </div>
+    <div class="card">
+      <h3>Deployment</h3>
+      <div class="meta">Host: {{host}}</div>
+      <div class="meta" style="margin-top:6px">Version: <span class="badge">{{version}}</span></div>
+    </div>
+  </div>
+</div>
+<footer>&copy; 2026 CloudSec &middot; Contributors: {{muktar}} &amp; {{abas}}</footer>
 </body>
 </html>
 """;
 
-string People() => $"""
-<div class="grid">
-  <div class="card person"><div class="avatar">MM</div>
-    <div><b>{muktar}</b><small>Contributor &middot; LinkedIn</small></div></div>
-  <div class="card person"><div class="avatar">AN</div>
-    <div><b>{abas}</b><small>Contributor &middot; LinkedIn</small></div></div>
+string Post(string initials, string cls, string author, string when, string text) => $"""
+<div class="card">
+  <div class="head"><div class="avatar {cls}">{initials}</div><div><b>{author}</b><small>{when} &middot; Public</small></div></div>
+  <div>{text}</div>
+  <div class="counts"><span>&#128077; &#10084; 24</span><span>6 comments &middot; 3 shares</span></div>
+  <div class="actions"><span>&#128077; Like</span><span>&#128172; Comment</span><span>&#8618; Share</span></div>
 </div>
 """;
 
-app.MapGet("/", () => Results.Content(Page("Home", $"""
-<section class="hero">
-  <span class="tag">Secure by design</span>
-  <h1>Welcome to <em>CloudSec</em></h1>
-  <p>Secure cloud delivery on Azure, built and released by a GitHub Actions pipeline.</p>
-  <a class="btn" href="/about">Learn more &rarr;</a>
-</section>
-<div class="grid">
-  <div class="card"><div class="icon">&#9881;</div><h3>Pipeline</h3>
-    <p>Every push to a branch builds the app and deploys it to its own slot.</p></div>
-  <div class="card"><div class="icon">&#128256;</div><h3>Slots</h3>
-    <p>dev, qa and production run the same app, and a swap promotes a tested build.</p></div>
-  <div class="card"><div class="icon">&#128274;</div><h3>Azure</h3>
-    <p>Hosted on App Service, with sign-in to Azure handled by a managed identity.</p></div>
+app.MapGet("/", () => Results.Content(Page("News Feed", "home", $"""
+<div class="card">
+  <div class="cover"></div>
+  <h2>CloudSec</h2>
+  <div class="meta" style="word-break:normal">Secure cloud delivery on Azure, built and released by a GitHub Actions pipeline.</div>
 </div>
-<h2>Contributors</h2>
-{People()}
+<div class="card composer"><div class="avatar">CS</div><div class="fake">What's deploying today?</div></div>
+{Post("MM", "", muktar, "Just now", "Pushed to the <b>dev</b> branch and the pipeline built and deployed the app to the dev slot. &#128640;")}
+{Post("AN", "green", abas, "1 hour ago", "Slots let dev, qa and production run the same app. A swap promotes a tested build to production.")}
+{Post("CS", "", "CloudSec", "Yesterday", "Hosted on Azure App Service, with sign-in to Azure handled by a managed identity.")}
 """), "text/html"));
 
-app.MapGet("/about", () => Results.Content(Page("About", $"""
-<h2>About CloudSec</h2>
-<p style="color:var(--muted);max-width:720px">CloudSec is a demo project showing a GitHub Actions pipeline that deploys one app to three Azure App Service slots.</p>
-<h2>Contributions</h2>
-{People()}
+app.MapGet("/about", () => Results.Content(Page("About", "about", $"""
+<div class="card">
+  <div class="cover"></div>
+  <h2>About CloudSec</h2>
+  <p>CloudSec is a demo project showing a GitHub Actions pipeline that deploys one app to three Azure App Service slots.</p>
+  <h3>Contributions</h3>
+  <div class="row"><div class="avatar">MM</div><b>{muktar}</b></div>
+  <div class="row"><div class="avatar green">AN</div><b>{abas}</b></div>
+</div>
 """), "text/html"));
 
-app.MapGet("/contact", () => Results.Content(Page("Contact", $"""
-<h2>Contact</h2>
-<p style="color:var(--muted)">Reach the CloudSec team on LinkedIn:</p>
-{People()}
+app.MapGet("/contact", () => Results.Content(Page("Contact", "contact", $"""
+<div class="card">
+  <h2>Contact</h2>
+  <p>Reach the CloudSec team on LinkedIn:</p>
+  <div class="row"><div class="avatar">MM</div><b>{muktar}</b></div>
+  <div class="row"><div class="avatar green">AN</div><b>{abas}</b></div>
+</div>
 """), "text/html"));
 
 app.MapGet("/health", () => Results.Ok(new { status = "healthy", host, version }));
