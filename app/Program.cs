@@ -18,12 +18,10 @@ var slot =
     host == "local" ? "LOCAL" : "PRODUCTION";
 
 const string MuktarUrl = "https://www.linkedin.com/in/muktar-mo/";
-const string AbasUrl = "https://www.linkedin.com/in/abasnur/";
 
 string Link(string name, string url) =>
     $"<a href=\"{url}\" target=\"_blank\" rel=\"noopener\">{name}</a>";
 var muktar = Link("Muktar Mohamed", MuktarUrl);
-var abas = Link("Abas Nur", AbasUrl);
 
 string Page(string title, string active, string body) => $$"""
 <!doctype html>
@@ -111,9 +109,8 @@ string Page(string title, string active, string body) => $$"""
   <div class="right">
     <div class="search">Search CloudSec</div>
     <div class="widget">
-      <h3>Contributors</h3>
+      <h3>Contributor</h3>
       <div class="row"><div class="avatar">MM</div><div><b>{{muktar}}</b><span class="muted">Contributor</span></div><a class="follow" href="{{MuktarUrl}}" target="_blank" rel="noopener">View</a></div>
-      <div class="row"><div class="avatar g">AN</div><div><b>{{abas}}</b><span class="muted">Contributor</span></div><a class="follow" href="{{AbasUrl}}" target="_blank" rel="noopener">View</a></div>
     </div>
     <div class="widget">
       <h3>Deployment</h3>
@@ -121,7 +118,7 @@ string Page(string title, string active, string body) => $$"""
       <div class="meta">Host: {{host}}</div>
       <div class="meta">Version: {{version}}</div>
     </div>
-    <footer>&copy; 2026 CloudSec &middot; Contributors: {{muktar}} &amp; {{abas}}</footer>
+    <footer>&copy; 2026 CloudSec &middot; Contributor: {{muktar}}</footer>
   </div>
 </div>
 </body>
@@ -146,7 +143,7 @@ app.MapGet("/", () => Results.Content(Page("Home", "home", $"""
   <div class="tabs"><div class="on">For you</div><div>Following</div></div></div>
 <div class="composer"><div class="avatar">CS</div><div class="ph">What is happening?</div><div class="btn">Post</div></div>
 {Post("MM", "", muktar, "now", "Pushed to the <b>dev</b> branch and the pipeline built and deployed the app to the dev slot. &#128640;", Stats)}
-{Post("AN", "g", abas, "1h", "Slots let dev, qa and production run the same app. A swap promotes a tested build to production.", Stats)}
+{Post("CS", "g", "CloudSec", "1h", "Slots let dev, qa and production run the same app. A swap promotes a tested build to production.", Stats)}
 {Post("CS", "", "CloudSec", "1d", "Secure cloud delivery on Azure, built and released by a GitHub Actions pipeline.", Stats)}
 {Post("CS", "", "CloudSec", "2d", "Hosted on Azure App Service, with sign-in to Azure handled by a managed identity.", Stats)}
 """), "text/html"));
@@ -160,7 +157,6 @@ app.MapGet("/about", () => Results.Content(Page("About", "about", $"""
   <p>CloudSec is a demo project showing a GitHub Actions pipeline that deploys one app to three Azure App Service slots.</p>
   <h2>Contributions</h2>
   <div class="row"><div class="avatar">MM</div><b>{muktar}</b></div>
-  <div class="row"><div class="avatar g">AN</div><b>{abas}</b></div>
 </div>
 """), "text/html"));
 
@@ -169,7 +165,6 @@ app.MapGet("/contact", () => Results.Content(Page("Contact", "contact", $"""
 <div class="section">
   <p>Reach the CloudSec team on LinkedIn:</p>
   <div class="row"><div class="avatar">MM</div><b>{muktar}</b></div>
-  <div class="row"><div class="avatar g">AN</div><b>{abas}</b></div>
 </div>
 """), "text/html"));
 
