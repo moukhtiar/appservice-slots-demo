@@ -27,7 +27,7 @@ jobs:
         run: dotnet build app/HelloApp.csproj --configuration Release
 
       - name: dotnet publish
-        run: dotnet publish app/HelloApp.csproj -c Release -o "${{env.DOTNET_ROOT}}/myapp"
+        run: dotnet publish app/HelloApp.csproj -c Release -o "${{env.DOTNET_ROOT}}/myapp" -p:Version=1.0.${{ github.run_number }} -p:SourceRevisionId=${{ github.sha }}
 
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
