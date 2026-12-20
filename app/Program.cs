@@ -2,7 +2,7 @@ var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
 
 // App Service sets WEBSITE_SLOT_NAME for slots ("Production", "dev", "qa")
-var slot = Environment.GetEnvironmentVariable("WEBSITE_SLOT_NAME") ?? "local";
+var slot = Environment.GetEnvironmentVariable("WEBSITE_HOSTNAME") ?? "local";
 var version = Environment.GetEnvironmentVariable("APP_VERSION") ?? "unknown";
 
 app.MapGet("/", () => Results.Content($$"""
