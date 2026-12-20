@@ -12,10 +12,15 @@ var version = parts.Length > 1
     : parts[0];
 
 // The host name belongs to the slot, so the label stays correct after a swap.
+// Slot host names look like <app>-<slot>-<hash>.azurewebsites.net, production is <app>-<hash>.
+// Matching on "-dev-" anywhere would also hit the app name itself (webapp-devops-dev-001).
+const string AppName = "webapp-devops-dev-001";
+var rest = host.StartsWith(AppName, StringComparison.OrdinalIgnoreCase) ? host[AppName.Length..] : host;
 var slot =
-    host.Contains("-qa-") ? "QA" :
-    host.Contains("-dev-") ? "DEV" :
-    host == "local" ? "LOCAL" : "PRODUCTION";
+    host == "local" ? "LOCAL" :
+    rest.StartsWith("-qa-", StringComparison.OrdinalIgnoreCase) ? "QA" :
+    rest.StartsWith("-dev-", StringComparison.OrdinalIgnoreCase) ? "DEV" :
+    "PRODUCTION";
 
 const string MuktarUrl = "https://www.linkedin.com/in/muktar-mo/";
 
