@@ -125,4 +125,10 @@ app.MapGet("/about", () => Results.Content(Page("About", $"""
 
 app.MapGet("/contact", () => Results.Content(Page("Contact", $"""
 <h2>Contact</h2>
-<p style="color:var(--muted)">Reach the CloudSec team on
+<p style="color:var(--muted)">Reach the CloudSec team on LinkedIn:</p>
+{People()}
+"""), "text/html"));
+
+app.MapGet("/health", () => Results.Ok(new { status = "healthy", host, version }));
+
+app.Run();
