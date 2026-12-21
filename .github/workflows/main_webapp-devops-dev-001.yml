@@ -62,4 +62,15 @@ jobs:
           app-name: 'webapp-devops-dev-001'
           slot-name: 'Production'
           package: .
-          
+
+      - name: Upload to Azure Blob Storage
+        shell: bash
+        run: |
+          echo "Listing downloaded artifacts"
+          find . -maxdepth 2 -not -path './.git/*'
+
+          az storage blob upload-batch \
+            --connection-string "${{ secrets.AZURE_STORAGE_CONNECTION_STRING }}" \
+            --destination build \
+            --source . \
+            --overwrite
